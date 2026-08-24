@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share & Earn</title>
+
+  <style>
+    @import url("/home/altaf/Desktop/teen-Patti-Tiger-Game.png");
+
+    :root {
+      --ink: #11221d;
+      --cream: #f7f4eb;
+      --coral: #ff715b;
+      --mint: #c8f0d8;
+      --yellow: #ffd166;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(17, 34, 29, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 34, 29, 0.05) 1px, transparent 1px),
+        var(--cream);
+      background-size: 32px 32px;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -2;
+      top: 17%;
+      right: -90px;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: url("/home/altaf/Desktop/teen-Patti-Tiger-Game.png") center / cover;
+      box-shadow: 0 30px 80px rgba(255, 113, 91, 0.2);
+      opacity: 0.16;
+      content: "";
+      filter: saturate(0.8);
+      animation: float-image 8s ease-in-out infinite;
+    }
+
+    body::after {
+      position: fixed;
+      z-index: -1;
+      top: 23%;
+      right: 10px;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(17, 34, 29, 0.12);
+      border-radius: 50%;
+      content: "";
+      transform: rotate(18deg);
+    }
+
+    @keyframes float-image {
+      0%, 100% { transform: translateY(0) rotate(5deg); }
+      50% { transform: translateY(-18px) rotate(9deg); }
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1160px;
+      margin: auto;
+      padding: 28px 24px;
+    }
+
+    .logo {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+    }
+
+    .logo span {
+      color: var(--coral);
+    }
+
+    .nav-link {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1160px;
+      margin: auto;
+      padding: 45px 24px 80px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 60px;
+      min-height: 570px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 22px;
+      padding: 8px 13px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--yellow);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 680px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7.2rem);
+      line-height: 0.9;
+      letter-spacing: -0.09em;
+    }
+
+    h1 span {
+      color: var(--coral);
+    }
+
+    .offer-line {
+      display: inline-block;
+      margin-top: 13px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      background: var(--yellow);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .hero-copy {
+      max-width: 510px;
+      margin: 28px 0;
+      color: #496158;
+      font-size: 1.1rem;
+      line-height: 1.65;
+    }
+
+    .referral-card {
+      position: relative;
+      padding: 28px;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      background: var(--mint);
+      box-shadow: 12px 12px 0 var(--ink);
+      transform: rotate(2deg);
+    }
+
+    .referral-card::before {
+      position: absolute;
+      top: -23px;
+      right: 28px;
+      padding: 8px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--coral);
+      content: "YOUR BONUS";
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .referral-card h2 {
+      margin-bottom: 14px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.45rem);
+      line-height: 1;
+    }
+
+    .referral-card p {
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .link-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .link-box input {
+      width: 100%;
+      min-width: 0;
+      padding: 15px;
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.85rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      background: var(--ink);
+      color: var(--white);
+      font: inherit;
+      font-weight: 700;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      background: var(--coral);
+      transform: translateY(-2px);
+    }
+
+    .copy-button {
+      padding: 0 18px;
+      white-space: nowrap;
+    }
+
+    .share-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .share-buttons button {
+      padding: 12px;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .share-buttons button:hover {
+      background: var(--yellow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 60px 0;
+    }
+
+    .stat {
+      padding: 24px;
+      border-top: 3px solid var(--ink);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 5px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2.5rem;
+    }
+
+    .stat span {
+      color: #60736b;
+      font-size: 0.9rem;
+    }
+
+    .steps-section {
+      padding-top: 35px;
+    }
+
+    .section-label {
+      margin-bottom: 24px;
+      color: var(--coral);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .step {
+      min-height: 190px;
+      padding: 24px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: var(--white);
+    }
+
+    .step-number {
+      display: block;
+      margin-bottom: 30px;
+      color: var(--coral);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+
+    .step h3 {
+      margin-bottom: 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.25rem;
+    }
+
+    .step p {
+      color: #60736b;
+      line-height: 1.5;
+    }
+
+    footer {
+      max-width: 1160px;
+      margin: auto;
+      padding: 25px 24px 35px;
+      color: #60736b;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        min-height: auto;
+      }
+
+      h1 {
+        font-size: clamp(3.3rem, 16vw, 6rem);
+      }
+
+      .referral-card {
+        transform: none;
+      }
+
+      body::before {
+        top: 31%;
+        right: -160px;
+        width: 300px;
+        height: 300px;
+      }
+
+      body::after {
+        top: 34%;
+        right: -135px;
+        width: 340px;
+        height: 340px;
+      }
+
+      .stats,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        gap: 0;
+        margin: 55px 0 40px;
+      }
+
+      .stat {
+        padding: 18px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav {
+        padding-top: 20px;
+      }
+
+      main {
+        padding-top: 35px;
+      }
+
+      .referral-card {
+        padding: 22px 18px;
+      }
+
+      .link-box {
+        flex-direction: column;
+      }
+
+      .copy-button {
+        padding: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">TeenPatti<span>Tiger</span></div>
+    <a class="nav-link" href="#how-it-works">How it works</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Invite your people</div>
+
+        <h1>
+          Good things are better
+          <span>together.</span>
+        </h1>
+
+        <p class="hero-copy">
+          Share your personal link with friends. They get a special welcome
+          offer, and you earn rewards every time someone joins.
+        </p>
+
+        <div class="offer-line">Recharge Rs 500, get Rs 500 free</div>
+      </div>
+
+      <div class="referral-card">
+        <h2>Recharge Rs 500.<br />Get Rs 500 free.</h2>
+
+        <p>
+          Your friend gets Rs 500 bonus credit after their first recharge, and
+          you get Rs 500 free too.
+        </p>
+
+        <div class="link-box">
+          <input
+            id="referralLink"
+            value="https://pk3pattitiger.com/?from_gameid=8226006&channelCode=8156377"
+            aria-label="Referral link"
+          />
+          <button class="copy-button" onclick="copyLink()">Copy</button>
+        </div>
+
+        <div class="share-buttons">
+          <button onclick="shareOnWhatsApp()">WhatsApp</button>
+          <button onclick="installApk()">Install</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <strong>24</strong>
+        <span>Friends invited</span>
+      </div>
+
+      <div class="stat">
+        <strong>Rs 1000</strong>
+        <span>Bonus per referral</span>
+      </div>
+
+      <div class="stat">
+        <strong id="dailyShareCount">5468</strong>
+        <span>Reasons to share</span>
+      </div>
+    </section>
+
+    <section class="steps-section" id="how-it-works">
+      <div class="section-label">How it works</div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Copy your link</h3>
+          <p>Grab your unique referral link from the box above.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>Send it around</h3>
+          <p>Share it with the people who would genuinely love this.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>Earn rewards</h3>
+          <p>When they join, your reward lands automatically.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 TeenPatti Tiger. Play responsibly. Earn generously.
+  </footer>
+
+  <script>
+    function updateDailyShareCount() {
+      const countElement = document.getElementById("dailyShareCount");
+      const storageKey = "shareloop-daily-count";
+      const today = new Date();
+      const todayKey = today.toISOString().slice(0, 10);
+      let savedData = JSON.parse(localStorage.getItem(storageKey) || "null");
+
+      if (!savedData) {
+        savedData = {
+          count: 5468,
+          date: todayKey
+        };
+      }
+
+      const lastDate = new Date(`${savedData.date}T00:00:00`);
+      const daysPassed = Math.floor((today - lastDate) / 86400000);
+      const updatedCount = savedData.count + Math.max(daysPassed, 0) * 12 + 1;
+
+      countElement.textContent = updatedCount.toLocaleString();
+
+      localStorage.setItem(storageKey, JSON.stringify({
+        count: updatedCount,
+        date: todayKey
+      }));
+    }
+
+    function copyLink() {
+      const input = document.getElementById("referralLink");
+
+      navigator.clipboard.writeText(input.value).then(() => {
+        const button = document.querySelector(".copy-button");
+        button.textContent = "Copied!";
+        setTimeout(() => {
+          button.textContent = "Copy";
+        }, 1800);
+      });
+    }
+
+    function shareOnWhatsApp() {
+      window.open(
+        "https://whatsapp.com/channel/0092Vb7LZicCsU9PfgT4RV39",
+        "_blank"
+      );
+    }
+
+    function installApk  () {
+      window.location.href =
+        "https://pk3pattitiger.com/?from_gameid=8226006&channelCode=8156377";
+    }
+
+      updateDailyShareCount();
+  </script>
+</body>
+</html>
